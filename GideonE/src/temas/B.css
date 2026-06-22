@@ -1,0 +1,25 @@
+.tema-B{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.tema-B img{
+    max-width: 80vw;
+    max-height: 70vh;
+    animation: b 3s linear;
+}
+@keyframes b{
+    0%{
+        transform: translateX(-120%);
+    }
+    30%{
+        transform: translateX(0);
+    }
+    70%{
+        transform: translateX(0);
+    }
+     100%{
+        transform: translateX(120%);
+    }
+}

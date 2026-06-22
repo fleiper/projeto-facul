@@ -1,0 +1,148 @@
+.visionSection {
+  margin-top: 30px;
+  width: 100%;
+}
+
+.tituloSecao {
+  margin-bottom: 15px;
+  color: var(--cor-texto);
+}
+
+.dropZone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  width: 50%;
+  border: 2px dashed var(--cor-primaria);
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  height: 40px;
+  transition: all 0.2s ease;
+  margin-bottom: 25px;
+}
+
+.activeDrop {
+  background-color: var(--cor-secundaria);
+  transform: scale(0.99);
+}
+
+.avisoVazio {
+  color: #777;
+  font-style: italic;
+}
+
+.itemGaleria {
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.itemGaleria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   1. REGRA BALLET: Layout Masonry (Pinterest) + Bordas Suaves
+   ========================================================================== */
+.ballet {
+  display: block;
+  column-count: 3; /* Divide em 3 colunas verticais estilo Pinterest */
+  column-gap: 16px;
+  width: 100%;
+}
+
+.ballet .itemGaleria {
+  break-inside: avoid; /* Impede que a imagem quebre no meio de uma coluna */
+  margin-bottom: 16px;
+  border-radius: 12px; /* REQUISITO: Bordas suaves */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   2. REGRA TÊNIS: Layout Bento Box (Grade Geométrica Rígida)
+   ========================================================================== */
+.tenis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Grade simétrica de 3 colunas */
+  grid-auto-rows: 200px;
+  gap: 16px;
+  width: 100%;
+}
+
+.tenis .itemGaleria {
+  border-radius: 4px; /* REQUISITO: Geometria rígida */
+  border: 2px solid var(--cor-primaria);
+}
+
+/* Faz caixas específicas ocuparem espaços diferentes na malha (Bento Box) */
+.tenis .itemGaleria:nth-child(4n + 1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.tenis .itemGaleria:nth-child(4n + 3) {
+  grid-row: span 2;
+}
+
+/* ==========================================================================
+   3. REGRA NATAÇÃO: Glassmorphism + Arredondamento Assimétrico
+   ========================================================================== */
+.natacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.natacao .itemGaleria {
+  flex: 1 1 calc(25% - 20px);
+  min-width: 200px;
+  padding: 10px;
+  
+  /* REQUISITO: Efeito Glassmorphism (Fundo semi-transparente e Blur) */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  
+  /* REQUISITO: Bordas arredondadas assimétricas (orgânicas tipo bolhas d'água) */
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.natacao .itemGaleria img {
+  /* Recorta a imagem interna no mesmo formato assimétrico do container */
+  border-radius: inherit; 
+}
+
+/* ==========================================================================
+   4. REQUISITO RESPONSIVO: Colapsar para Coluna Única no Mobile
+   ========================================================================== */
+@media (max-width: 768px) {
+  .ballet {
+    column-count: 1 !important;
+  }
+  
+  .tenis {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 250px !important;
+  }
+  
+  .tenis .itemGaleria, 
+  .tenis .itemGaleria:nth-child(4n + 1),
+  .tenis .itemGaleria:nth-child(4n + 3) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .natacao .itemGaleria {
+    flex: 1 1 100% !important;
+  }
+}

@@ -1,0 +1,88 @@
+.mapaSection {
+  margin-top: 40px;
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+.tituloSecao {
+  margin-bottom: 4px;
+  color: var(--cor-texto);
+}
+
+.subtitulo {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.containerMapa {
+  background-color: var(--cor-secundaria);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  overflow-x: auto; /* Permite scroll se a tela for muito pequena */
+  display: flex;
+  justify-content: center;
+}
+
+.grade {
+  display: grid;
+  /* Cria o efeito do GitHub: 7 linhas (uma para cada dia da semana) */
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column; /* Faz os novos itens preencherem as colunas da esquerda para a direita */
+  gap: 4px;
+}
+
+.quadradinho {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  transition: transform 0.1s ease;
+  cursor: pointer;
+}
+
+.quadradinho:hover {
+  transform: scale(1.3);
+  z-index: 2;
+}
+
+/* ==========================================================================
+   NÍVEIS DE CORES (Mistura de opacidades baseadas na Cor Primária do tema)
+   ========================================================================== */
+
+.nivel0 {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.nivel1 {
+  background-color: var(--cor-primaria);
+  opacity: 0.4;
+}
+
+.nivel2 {
+  background-color: var(--cor-primaria);
+  opacity: 0.6;
+}
+
+.nivel3 {
+  background-color: var(--cor-primaria);
+  opacity: 0.8;
+}
+
+.nivel4 {
+  background-color: var(--cor-primaria);
+  opacity: 1;
+}
+
+/* Legenda inferior */
+.legenda {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}

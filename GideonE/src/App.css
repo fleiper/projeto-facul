@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  padding: 20px;
+}
+
+.slideshow {
+  margin-top: 20px;
+}
+
+.slideshow img {
+  width: 600px;
+  max-width: 100%;
+}
+.lado{
+  display: flex;
+  flex-direction: row;
+}

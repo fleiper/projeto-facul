@@ -1,0 +1,18 @@
+.tema-A{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:12px;
+}
+.tema-A img{
+    max-width:800px;
+    max-height: 500px;
+    object-fit: contain;
+    animation: none;
+    transition: none;
+    transform: none;
+}
+.tema-A p {
+    margin: 0;
+    font-size: 18px;
+}

@@ -1,0 +1,137 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Evita rolagens horizontais indesejadas */
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  /* O restante das suas propriedades continuam aqui... */
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Começo declarando layouts com variaveis
+caso a variavel definada na classe seja ballet vai usar layout
+de cores estabelicidos no começo, por isso durante a classe padrão,
+é utilizado var e puxa a cor pelo atributo de texto, pois se for setado tenis vai ficar a
+o background tem uma cor especifica e a funcao cor-fundo chama ela, e quando você 
+troca para natacao, ele chama a mesma variavel porém agora ela possui outro valor */
+
+.ballet{
+  --cor-primaria:#ffb6c1;
+  --cor-secundaria:#fff0f5;
+  --cor-texto:#4a4a4a;
+  --cor-fundo:#fafafa;
+  --fonte-principal:'Georgia', serif; 
+}
+.natacao{
+  --cor-primaria:#00a2ff;
+  --cor-secundaria:#e0f7fa;
+  --cor-texto:#002d54;
+  --cor-fundo:#f0f8ff;
+  --fonte-principal:'Georgia', serif; 
+}
+.tenis {
+  --cor-primaria: #ccff00;    
+  --cor-secundaria: #1a1a1a;   
+  --cor-texto: #ffffff;
+  --cor-fundo: #121212;      
+  --fonte-principal: 'Impact', 'Arial Black', sans-serif;
+}
+
+
+body{
+  /* pra que serve a linha abaixo */
+  /* a troca de cor vau ter uma transição leve */
+  transition: background-color 0.3s ease, color 0.3s ease; 
+  min-height: 100vh;
+   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* como essa é a tag pai, tudo dentro dela obdece, logo se for definido um css
+com variavel todos dentro deles conseguem puxar os dados da variavel, por isso o titulo
+também se altera, ele puxa os valores da variavel, e quem le e atribui a ele é seu pai (h1 filho de div> */
+.app-container{
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-principal);
+  min-height: 100vh;
+  padding:15px;
+    transition: background-color 0.3s ease, color 0.3s ease; 
+
+}
+
+.titulo-principal {
+  display: flex;
+  justify-content: center;
+  text-align: center; /* Garante que o texto quebrado fique centralizado de forma elegante */
+  color: var(--cor-primaria);
+  font-size: 2rem;    /* Tamanho ideal para telas de celular */
+  line-height: 1.2;   /* SOLUÇÃO: Da o espaço necessário entre as linhas para não sobrepor */
+  margin-bottom: 30px;
+  word-break: break-word;
+
+  
+
+}
+.fundobtn{
+  padding: 10px;
+  border-radius: 25px;
+  background-color: var(--cor-secundaria);
+  border: 1px solid rgba(0,0,0,0.1);
+  /* ia */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap:20px;
+}
+.allbtn{
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
+  gap:20px;
+  
+}
+.btn{
+  background-color: gray;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+
+  /* ia */
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  flex:1;
+  min-width: 100px;
+}
+/* borda de quando estiver pressinado for true */
+.btn[aria-pressed="true"]{
+  background-color: var(--cor-primaria);
+  transform: scale(1.05);
+  outline: 3px solid var(--cor-texto);
+}
+.btn:hover{
+  opacity: 0.9;
+}
+@media(min-width:768px){
+ 
+  .fundobtn{
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: left;
+  }
+  .allbtn{
+    width: auto;
+    flex-wrap: nowrap;
+  }
+
+}
